@@ -1,0 +1,14 @@
+{
+  "name": "q-developments",
+  "version": "1.0.0",
+  "description": "Q-Developments — Professional Dev Studio",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.3.3"
+  }
+}

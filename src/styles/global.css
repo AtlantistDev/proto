@@ -1,0 +1,360 @@
+/* ═══════════════════════════════════════════
+   Q-DEVELOPMENTS — Global Styles (Editorial v3)
+   ═══════════════════════════════════════════ */
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background-color: var(--color-base);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color var(--transition-theme),
+              color var(--transition-theme);
+}
+
+/* ─── Custom Cursor: Follower Pro ─── */
+.cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  background: rgba(43, 127, 255, 0.7);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s var(--ease-bounce),
+              height 0.3s var(--ease-bounce),
+              background 0.3s ease,
+              opacity 0.3s ease,
+              border 0.3s ease;
+  will-change: transform;
+}
+
+.cursor-label {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 100000;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  will-change: transform;
+}
+
+body.cursor-hover .cursor-follower {
+  width: 52px;
+  height: 52px;
+  background: transparent;
+  border: 2px solid var(--color-primary);
+}
+
+body.cursor-hover .cursor-label {
+  opacity: 1;
+}
+
+@media (pointer: coarse), (max-width: 768px) {
+  .cursor-follower, .cursor-label {
+    display: none !important;
+  }
+  body, body * {
+    cursor: auto !important;
+  }
+}
+
+/* Cursor-enabled: hide default */
+@media (pointer: fine) and (min-width: 769px) {
+  body {
+    cursor: none;
+  }
+  body a, body button, body input, body textarea, body select {
+    cursor: none;
+  }
+}
+
+/* ─── Ambient Background Orbs ─── */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse 900px 900px at 10% 10%, rgba(43, 127, 255, 0.06), transparent),
+    radial-gradient(ellipse 700px 700px at 90% 40%, rgba(0, 194, 255, 0.04), transparent),
+    radial-gradient(ellipse 600px 600px at 40% 90%, rgba(43, 127, 255, 0.04), transparent);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity var(--transition-theme);
+}
+
+/* ─── Selection ─── */
+::selection {
+  background: rgba(43, 127, 255, 0.15);
+  color: var(--color-deep);
+}
+
+/* ─── Links ─── */
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--color-primary);
+}
+
+/* ─── Section Base ─── */
+section {
+  position: relative;
+  z-index: 1;
+  padding: var(--section-gap) var(--content-padding);
+}
+
+.container {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ─── Glass Card — Premium v2 ─── */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-shadow);
+  transition: all 0.35s var(--ease-spring);
+}
+
+.glass-card:hover {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 20px 60px rgba(43, 127, 255, 0.12),
+    0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] .glass-card:hover {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* ─── Typography: Editorial System ─── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--color-text);
+  transition: color var(--transition-theme);
+  letter-spacing: -0.03em;
+}
+
+/* Display type — massive editorial */
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+h1 { font-size: clamp(3rem, 8vw, 5.5rem); }
+h2 { font-size: clamp(2.2rem, 5vw, 4rem); }
+h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); }
+
+p {
+  color: var(--color-text-2);
+  transition: color var(--transition-theme);
+}
+
+/* ─── Section Labels — Mono Eyebrow ─── */
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-label::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1.5px;
+  background: var(--color-primary);
+  border-radius: 1px;
+}
+
+/* ─── Buttons — Premium with Magnetic Feel ─── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  border: none;
+  cursor: none;
+  transition: all 0.25s var(--ease-spring);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(43, 127, 255, 0.3),
+              inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 32px rgba(43, 127, 255, 0.4),
+              inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  background: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.btn-ghost:hover {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  transform: translateY(-3px) scale(1.03);
+}
+
+.btn-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 2px 8px rgba(43, 127, 255, 0.06);
+}
+
+.btn-glass:hover {
+  transform: translateY(-3px) scale(1.03);
+  border-color: var(--color-primary);
+  box-shadow: 0 12px 32px rgba(43, 127, 255, 0.12);
+  color: var(--color-primary);
+}
+
+.btn-dark-glass {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.btn-dark-glass:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+  transform: translateY(-3px) scale(1.03);
+}
+
+/* ─── Tags / Pills ─── */
+.tag {
+  display: inline-block;
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  background: rgba(43, 127, 255, 0.06);
+  color: var(--color-primary);
+  border-radius: var(--radius-tag);
+  border: 1px solid rgba(43, 127, 255, 0.1);
+  transition: all var(--transition-theme);
+  letter-spacing: 0.3px;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(43, 127, 255, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(43, 127, 255, 0.5);
+}
+
+/* ─── Reduced Motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-animate] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 1024px) {
+  :root {
+    --section-gap: 80px;
+    --content-padding: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-gap: 56px;
+    --content-padding: 20px;
+  }
+  section {
+    padding: var(--section-gap) var(--content-padding);
+  }
+}
